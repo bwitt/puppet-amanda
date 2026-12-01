@@ -179,6 +179,12 @@ class amanda::params {
     }
   }
 
+  # systemd socket units shipped by the amanda package, used when not using xinetd
+  $systemd_sockets = $facts['os']['family'] ? {
+    'RedHat' => ['amanda.socket'],
+    default  => [],
+  }
+
   $server_daemons = 'amdump amindexd amidxtaped'
   $client_daemons = 'amdump'
 }
