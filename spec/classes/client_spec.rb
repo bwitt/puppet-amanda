@@ -9,8 +9,12 @@ describe 'amanda::client' do
 
       it { is_expected.to compile.with_all_deps }
 
-      %w[amanda_tcp amanda_udp].each do |service|
-        it { is_expected.to contain_xinetd__service(service) }
+      if os_facts['os']['family'] == 'Debian'
+        %w[amanda_tcp amanda_udp].each do |service|
+          it { is_expected.to contain_xinetd__service(service) }
+        end
+      else
+        it { is_expected.not_to contain_class('xinetd') }
       end
 
       context 'with xinetd => false' do
